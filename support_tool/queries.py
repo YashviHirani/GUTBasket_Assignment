@@ -102,7 +102,8 @@ def flags(conn: sqlite3.Connection, as_of: datetime = AS_OF) -> dict:
         "SELECT * FROM orders WHERE status = 'shipped' AND shipped_at < ? ORDER BY shipped_at",
         (late_cutoff(as_of),)))
     for o in late:
-        o["days_since_ship"] = (as_of - datetime.fromisoformat(o["shipped_at"])).days
+        # one decimal, so an order shipped 7 days + a few hours ago shows 7.3, not "7"
+        o["days_since_ship"] = round((as_of - datetime.fromisoformat(o["shipped_at"])).total_seconds() / 86400, 1)
     multi = _rows(conn.execute(
         "SELECT t.customer_phone, COUNT(*) AS open_tickets, "
         "(SELECT customer_name FROM orders o WHERE o.customer_phone = t.customer_phone LIMIT 1) AS customer_name "

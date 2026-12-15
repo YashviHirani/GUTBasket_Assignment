@@ -991,3 +991,88 @@ When you rewrite them your way, keep the numbers (11/15 → 12/15, ~72%) and the
 After that: paste the chat into ai-logs/01-planning-and-docs.md, commit and push, then record the Loom.
 
 
+I'd like to fine tune this chatbot properly
+
+Before we start, it's worth being clear about what "fine-tune" means here, because the two options are very different.
+
+Option 1: true fine-tuning (training the model on our own examples). I'd advise against it.
+
+Not enough data. Fine-tuning needs hundreds to thousands of good example answers. We have 15 test questions and 27 dev questions.
+It solves the wrong problem. Our remaining failures are the model leaving out facts and adding a health claim. Rules and prompts fix those better, and KB facts change (prices, offers), whereas a fine-tuned model would have to be retrained every time.
+It would make cost worse. Training and hosting a custom model costs more than the whole ₹44 vs ₹12 saving. The PDF's goal is cheaper.
+It isn't available to us anyway. As far as I know, Groq's free tier doesn't support fine-tuning these models.
+
+Option 2: improving the current bot properly. Recommended. It targets the 3 answers still wrong in v2:
+
+Q15, medical: use a fixed template instead of free generation (doctor referral plus KB facts only), like the order-status rule. That fully removes the risk of invented health claims.
+Q12 and Q14, missing facts: for order and storage questions, check the answer contains the key numbers from the retrieved entries (for example "1–2 business days", "2–6 °C"), and retry or append them if they're missing.
+A fresh test set: v2 was already tuned after seeing the current test failures. Tuning on those 15 questions again would be overfitting, and a reviewer would notice. We'd write about 15 new, unseen questions, tune on the old ones, and report on the new ones.
+
+Two constraints:
+
+Your big-model limit is at 0 today. Building and offline testing can happen now, but the measured runs need tomorrow's refill.
+The Part B results are already honest and complete: 12/15, equal to the baseline, ~72% cheaper. Any further version should be reported as run 3 alongside runs 1 and 2, not replacing them.
+
+Which do you mean? If it's Option 2, should I start with the medical template and the fact check (offline, no API needed), and draft the fresh test questions for your review?
+
+I'm telling for for I'll do next, yes I'll do fix those 3 wrong ones by fonding issues and fixing them but everytime the customer needs answer realted to this cafe and its items so why not fine tune it in future
+
+That's a fair question. Fine-tuning does make sense in the future, for the right job. The key distinction is what it teaches the model.
+
+Fine-tuning is good at behaviour, not facts.
+
+Good at: tone and format, handling Hinglish naturally, always following the rules (doctor referral, no promises, "not sure + support"), and knowing when to hand over.
+Bad at: facts that change. Prices, offers, delivery times and the BREW15 code would be baked into the model's weights. When an offer changes, the bot would confidently state the old one until you retrain, and it can still mix up or invent numbers. That's why facts should stay in the KB and be retrieved, which is what we built.
+
+So in the future, combine them:
+
+Retrieval (what we have): supplies the current facts every time.
+A fine-tuned small model: has learned how Brew Buddy answers, and is trained on examples that use retrieved KB entries.
+
+That's where the real saving comes from. A small fine-tuned model could handle most questions as well as the big one, so you'd route less to the expensive model. It's the same idea as our routing, taken further.
+
+When it becomes worth doing:
+
+Real data: a few hundred to a few thousand real customer questions with good, checked answers. You'd collect these from live chats plus support's edits, and Part C's "edit before sending" box is exactly that kind of data.
+A solid eval set, so you can prove the fine-tuned model is better or cheaper than retrieval plus prompts (the same rule as now: not worse, and cheaper).
+Cost math: training and hosting costs vs the savings at your real traffic.
+
+Today, with 15 test questions and changing prices, retrieval plus rules is the right choice. Fine-tuning is the right next step once real conversations exist.
+
+This would make a good line in your README's "What I'd do next" section, and a strong answer if the live round asks "why not fine-tune?". Want me to add it there, phrased as a future plan?
+
+so you are telling to mix a fine-tune+RAG
+
+Yes, but in that order: RAG always, fine-tuning later and only on top of it.
+
+Layer	Job	When
+RAG (retrieval, what we built)	Gives the model the current facts on every question: prices, offers, delivery times, storage rules	Now and always. Facts change, so they must come from the KB
+Fine-tuned small model	Has learned how Brew Buddy answers: tone, Hinglish, safety rules, handing over to support, using every fact it's given	Later, once you have a few hundred real, checked conversations
+Rules (order status, off-topic, medical template)	Handle cases that must never go wrong, with zero cost	Now and always. A rule is more reliable than any model
+
+How it would work for one question:
+
+Rules check first: is it order status, off-topic or medical? If so, send the fixed reply.
+Otherwise, retrieval finds the top 2–3 KB entries.
+The fine-tuned small model answers using those entries, cheaply and in Brew Buddy's style.
+The big model is only used when the small one isn't confident.
+
+The important part is that you train the model on examples that include the retrieved KB entries, so it learns to read and use the context it's given rather than memorising facts. When BREW15 changes, you update one KB file and the bot is correct immediately, with no retraining.
+
+Fine-tuning alone would give you stale facts; RAG alone gives correct facts but a big model's cost and occasional sloppy answers. Combining them gives you correct facts, consistent behaviour and lower cost.
+
+ok so we can add this in the readme for what next - so describe in 2-3 lines only that fix current issues and then go with RAG+fine tune for this reason but keep it natural and very short and meaingful
+
+I've added it to the README's "What I'd do next with another week", at the top of the Part B list:
+
+First, fix the 3 answers v2 still gets wrong (a fixed template for medical questions, and a check that key facts like "1–2 business days" or "2–6 °C" make it into the answer). Longer term: keep RAG for facts, since prices and offers change, and fine-tune a small model on real, checked support chats so it learns Brew Buddy's style and rules — cheaper than routing to the big model, without baking stale facts into the model.
+
+The numbered list that was already there continues underneath. Commit and push it with your AI_NOTES.md rewrite.
+
+Ok, Thank you so much for your help !
+
+You're welcome. Your submission is in good shape: Part B came out at 12/15, equal to the baseline and about 72% cheaper, with both runs reported honestly, and Part C is done and verified on your Mac.
+
+Before you send it: paste the chat into ai-logs/, push your AI_NOTES.md rewrite and the small queries.py fix, then record the Loom.
+
+Good luck with the live round!
