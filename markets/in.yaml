@@ -1,0 +1,23 @@
+# Market config: India (current launch). Everything that differs by country lives here.
+market: in
+currency: INR
+currency_symbol: "₹"
+prices:                     # product SKU -> price (KB answers and offers read from here)
+  classic-cold-brew-6: 540
+  hazelnut-cold-brew-6: 570
+  beans-250g: 399
+  instant-coffee-100g: 249
+shipping:
+  dispatch_business_days: "1-2"
+  delivery_business_days: "3-7"
+  free_above: 499
+  fee: 49
+  cod: { enabled: true, max_order: 2000, fee: 30 }
+support:
+  hours: "Mon-Sat, 9 am - 7 pm IST"
+  channels: [whatsapp, email]
+languages: [en, hinglish]
+query_normalizers: [hinglish]       # hinglish.py word list (Indian customers only)
+kb:
+  shared: kb/                       # product facts, brewing, storage, caffeine, health rule
+  overrides: kb/in/                 # entries that differ by country (empty: India is the default)

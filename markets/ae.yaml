@@ -1,0 +1,24 @@
+# Market config: UAE / Dubai (example — values are placeholders to confirm with the business).
+market: ae
+currency: AED
+currency_symbol: "AED "
+prices:
+  classic-cold-brew-6: 45
+  hazelnut-cold-brew-6: 48
+  beans-250g: 35
+  instant-coffee-100g: 22
+tax: { vat_percent: 5, prices_include_vat: true }
+shipping:
+  dispatch_business_days: "1"
+  delivery_business_days: "1-2 (Dubai), 2-4 (other emirates)"
+  free_above: 100
+  fee: 15
+  cod: { enabled: true, max_order: 500, fee: 10 }
+support:
+  hours: "Sun-Fri, 9 am - 7 pm GST"
+  channels: [whatsapp, email]
+languages: [en, ar]
+query_normalizers: [arabic]         # Arabic normalization (alef/ya forms, diacritics) instead of Hinglish
+kb:
+  shared: kb/
+  overrides: kb/ae/                 # only shipping, offers, payments, support-hours entries differ
