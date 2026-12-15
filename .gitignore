@@ -16,3 +16,6 @@ data/*.db-journal
 .DS_Store
 .vscode/
 .idea/
+
+# in-progress eval runs (scripts/run_all.py)
+results/.partial_*.json

@@ -1,6 +1,6 @@
 # Progress
 
-## Part B — Brew Buddy (paused 2026-12-15, waiting on run 2)
+## Part B — Brew Buddy (done 2026-12-15: run 2 / v2 = 12/15, equal to baseline, ₹12.27 vs ₹44.02)
 
 ### Done
 - KB: 18 entries (`kb/`); test set: 15 questions (`eval/questions.txt`, 2 Hinglish by author);

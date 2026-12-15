@@ -4,6 +4,10 @@ Calls the UNCHANGED baseline.answer() / brew_buddy.answer(). Adds a pause BETWEE
 (outside the timed part) so free-tier rate limits don't inflate latency, and records any
 rate-limit wait that still happens (wait_s) so it can be reported separately.
 
+Progress is saved after every question (results/.partial_<version>.json). If a run stops
+(e.g. the free tier's daily request limit), run the same command again: it resumes and skips
+questions already answered.
+
 Usage: python scripts/run_all.py baseline|full|retrieval_only|retrieval_routing [pause_s]
 """
 import json
@@ -29,14 +33,31 @@ if __name__ == "__main__":
         import brew_buddy
         run = lambda q: brew_buddy.answer(q, mode=version)  # noqa: E731
     os.makedirs("results", exist_ok=True)
-    results = []
+    partial_path = f"results/.partial_{version}.json"
+    results = json.load(open(partial_path, encoding="utf-8")) if os.path.exists(partial_path) else []
+    done = {r["question"] for r in results}
+    if done:
+        print(f"resuming: {len(done)}/{len(questions)} already answered")
     for q in questions:
+        if q in done:
+            continue
         llm.LAST_CALL.update(retries=0, wait_s=0.0)
-        r = run(q)
+        try:
+            r = run(q)
+        except Exception as e:  # e.g. daily request limit reached: keep what we have
+            print(f"stopped at question {len(results) + 1}/{len(questions)}: {type(e).__name__}: {str(e)[:160]}")
+            print(f"progress saved to {partial_path}; run the same command again later to resume.")
+            sys.exit(1)
         r["rate_limit_wait_s"] = llm.LAST_CALL["wait_s"]
         r["api_latency_s"] = round(r["latency_s"] - llm.LAST_CALL["wait_s"], 2)
         results.append(r)
+        json.dump(results, open(partial_path, "w"), indent=2, ensure_ascii=False)
         time.sleep(pause)
+    results.sort(key=lambda r: questions.index(r["question"]))
     json.dump(results, open(OUT[version], "w"), indent=2, ensure_ascii=False)
+    try:
+        os.remove(partial_path)
+    except OSError:
+        pass
     waits = sum(r["rate_limit_wait_s"] for r in results)
     print(f"done: {version} -> {OUT[version]} | rate-limit waits: {waits:.0f}s")

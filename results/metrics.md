@@ -6,7 +6,7 @@
 | + Retrieval only (top-3, big model) | 349 | 63 | 15.17 | 0.87 | — |
 | + Retrieval + routing | 349 | 61 | 13.11 | 4.74 | — |
 | Mine v1 — run 1 (prompt v1) | 280 | 50 | 10.16 | 0.53 | 11 |
-| Mine v2 — run 2 (prompt v2, revised after run 1) | 280 | 50 | 10.16 | 0.53 | _to score_ |
+| Mine v2 — run 2 (prompt v2, revised after run 1) | 338 | 60 | 12.27 | 0.60 | 12 |
 
 **Cost formula (per question, then averaged):**
 
