@@ -208,6 +208,13 @@ memory, but SQLite keeps it on disk, survives restarts and handles all three loo
 ## What I'd do next with another week
 
 **Part B — Brew Buddy**
+
+First, fix the 3 answers v2 still gets wrong (a fixed template for medical questions, and a check
+that key facts like "1–2 business days" or "2–6 °C" make it into the answer). Longer term: keep RAG
+for facts, since prices and offers change, and fine-tune a small model on real, checked support
+chats so it learns Brew Buddy's style and rules — cheaper than routing to the big model, without
+baking stale facts into the model.
+
 1. **A fresh, bigger test set.** v2 was revised after seeing run 1's test failures, so I'd write
    ~50 new unseen questions (more Hinglish, paraphrases, multi-part questions) and re-measure.
 2. **LLM-as-judge + spot checks.** A different model scores every answer against

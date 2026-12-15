@@ -40,20 +40,35 @@ incident from the session logs in `/ai-logs` — nothing reconstructed after the
   running it myself in a real browser is what exposed it.
 - **Log reference:** `ai-logs/01-planning-and-docs.md`
 
-### 3. _TBD_
-- **What the AI did:**
-- **How I caught it:**
-- **Fix:**
-- **Log reference:**
+### 3. "Be concise" prompt made the bot drop facts (run 1 scored worse than the baseline)
+- **What the AI did:** In the optimized version's prompt (v1), the AI added "Be concise (2-4 short
+  sentences)" to cut output tokens. The model then left out facts the knowledge base had:
+  the 5-7 day refund timing (Q11), "ships in 1-2 business days" (Q12) and "refrigerate at
+  2-6 °C" (Q14). Q12 also promised an action it can't take ("I'll check it for you"), and Q15
+  added health guidance ("caffeine must be limited").
+- **How I caught it:** I hand-scored every answer against `eval/expected.md`. Run 1 got
+  **11/15 vs the baseline's 12/15** — cheaper, but worse, which breaks the goal of "cheaper
+  without making answers worse". Retrieval had sent the right KB entry every time, so the
+  problem was the prompt, not the search.
+- **Fix:** Prompt v2 (only in `brew_buddy.py`; baseline untouched): include every relevant fact,
+  for health questions only say "consult a doctor" + KB facts, never promise actions it can't
+  take. Run 1 was kept unchanged in `results/run1_v1/`. Run 2 scored **12/15, equal to the
+  baseline**, at ~72% lower cost. v2 was revised after seeing the test failures, which the
+  README states openly. Q14 and Q15 are still not fully right in v2.
+- **Log reference:** `ai-logs/01-planning-and-docs.md`
 
 ## 1 decision I made against the AI's suggestion
 
-### _TBD_
-- **AI suggested:**
-- **I chose instead:**
-- **Why:**
-
-<!-- Candidate already on record: the AI proposed choosing between adding a
-shipped_at column or using created_at as a proxy; I specified exactly how to add it
-(last column, original rows untouched, realistic values for the samples). Decide later
-whether this or a stronger example goes here. -->
+### No full knowledge base for low-confidence or off-topic questions
+- **AI suggested:** When BM25 retrieval confidence is low, fall back to sending the *whole*
+  knowledge base to the big model, to be safe on quality.
+- **I chose instead:** Clearly off-topic questions get a fixed polite reply (no LLM call);
+  every other question gets at most the top 3 KB entries, and the prompt makes the model say
+  "not sure, I'll connect you to support" if the answer isn't there.
+- **Why:** If the answer isn't in the KB, sending all of it can't help — it only adds cost,
+  and the full-KB-plus-big-model path is exactly the baseline we were trying to beat. The AI
+  agreed and added one refinement: a low score alone doesn't mean off-topic (Hinglish and
+  reworded questions also score low), so the fixed reply is only used when there is no overlap
+  with the KB and no coffee/order words.
+- **Result:** Off-topic questions cost ₹0, no question sends more than 3 entries, and the
+  final version matched the baseline's quality (12/15).
