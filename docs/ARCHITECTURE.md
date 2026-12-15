@@ -10,8 +10,8 @@ flowchart TD
     R -- order status --> H[Fixed handover reply<br/>0 tokens]
     R -- other --> B[BM25 retrieval<br/>top 2–3 KB entries]
     B --> M{Model router}
-    M -- simple, confident --> S[Small model<br/>llama-3.1-8b-instant]
-    M -- low score / angry / medical --> L[Big model<br/>llama-3.3-70b-versatile]
+    M -- simple, confident --> S[Small model<br/>openai/gpt-oss-20b]
+    M -- low score / angry / medical --> L[Big model<br/>openai/gpt-oss-120b]
     S --> A[Answer + metrics<br/>tokens, latency, route]
     L --> A
 ```

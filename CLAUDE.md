@@ -23,8 +23,11 @@ and how well the AI's work was checked. **Small and correct beats big and shaky.
 ## Tech stack
 
 - **Python 3.11+** for everything. No Node build step.
-- **LLM provider:** Groq (OpenAI-compatible API). Small model = `llama-3.1-8b-instant`,
-  big model = `llama-3.3-70b-versatile`. Model names live in `.env`, never hard-coded
+- **LLM provider:** Groq. Small model = `openai/gpt-oss-20b`, big model = `openai/gpt-oss-120b`
+  (the Llama models are not available on the free tier). `reasoning_effort=low` for every call,
+  baseline and ours. Groq SDK retries are off (`max_retries=0`) so rate-limit waits are logged.
+  Free tier limit: 100 requests/day on the big model, so don't re-run evals casually.
+  Model names live in `.env`, never hard-coded
   in logic.
 - **Retrieval:** BM25 via `rank_bm25`, plus a small hand-written synonym/Hinglish map.
 - **Part C:** SQLite (stdlib `sqlite3`) + FastAPI + one static HTML page with vanilla JS.
@@ -42,8 +45,10 @@ requirements.txt
 baseline.py          starter code from the PDF — logic must stay as given
 llm.py               shared call_llm(): returns (text, input_tokens, output_tokens)
 brew_buddy.py        our optimized version (cache -> rules -> retrieval -> router -> LLM)
-retrieval.py         KB loading/parsing + BM25 search
-router.py            intent rules + model routing decisions
+retrieval.py         KB loading/parsing, light stemming + BM25 search
+hinglish.py          general Hinglish -> English word list (tuned on dev set only)
+router.py            intent rules (order status, off-topic, medical) + model routing
+tests/               router tests (order-status rule stays narrow, etc.)
 run_eval.py          runs baseline and ours, writes results JSON + metrics table
 pricing.py           model prices per 1M tokens + INR rate, cost formula
 
@@ -51,6 +56,7 @@ kb/                  one file per KB entry (kb-001.md ... kb-0NN.md)
 eval/
   questions.txt      15 eval questions (one per line)
   expected.md        one line per question: what a good answer contains
+  dev_set.csv        separate tuning questions (never used for final scores)
   scores.md          hand scoring (good/bad) for each version
 results_baseline.json  baseline output (path kept exactly as in the PDF)
 results_mine.json      our output
@@ -82,14 +88,16 @@ pip install -r requirements.txt
 cp .env.example .env                                 # then add GROQ_API_KEY
 
 # Part B
-python baseline.py            # -> results_baseline.json
-python brew_buddy.py          # -> results_mine.json
+python scripts/run_all.py baseline   # -> results_baseline.json (honest latency, rate-limit waits logged)
+python scripts/run_all.py full       # -> results_mine.json
+python scripts/run_all.py retrieval_only      # ablation rows (optional)
+python scripts/run_all.py retrieval_routing
 python run_eval.py            # -> results/metrics.md (table for README)
 
 # Part C
 python scripts/generate_data.py      # grows data/orders.csv + tickets.csv (seeded)
 python -m support_tool.db            # builds data/support.db with indexes
-uvicorn support_tool.app:app --reload   # open http://127.0.0.1:8000
+python -m uvicorn support_tool.app:app --reload   # open http://127.0.0.1:8000
 ```
 
 ## Conventions
@@ -123,7 +131,12 @@ uvicorn support_tool.app:app --reload   # open http://127.0.0.1:8000
 6. **Do not write the 2 Hinglish eval questions reserved for the author** (questions 14–15,
    appended to `eval/questions.txt` by the author). Do not mark answers good/bad on the author's behalf.
 7. Do not build Part A. Do not add features beyond the PDF without asking.
-8. Keep total API spend well under ₹200 — prefer the small model when testing,
+8. **No full-KB fallback** in the optimized version. Off-topic → fixed reply; everything else
+   → top 3 entries at most.
+9. **Never tune on the test set.** Synonym map, stopwords and thresholds are tuned on
+   `eval/dev_set.csv` only; `eval/questions.txt` is for final measurement.
+10. **temperature=0** on every LLM call.
+11. Keep total API spend well under ₹200 — prefer the small model when testing,
    and don't loop the eval unnecessarily.
 
 ## Key assumptions (also documented in README)

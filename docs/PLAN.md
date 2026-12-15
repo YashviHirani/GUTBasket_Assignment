@@ -37,8 +37,11 @@ Source of truth: `Tech_Intern_Take-home_Assignment.pdf`. Chosen scope: **Part B 
 
 ### Quality safeguards (non-negotiable: cheaper must not mean worse)
 
-1. **Retrieval fallback:** if the top BM25 score is below a threshold, widen k or send the
-   full KB and use the big model — never answer from weak context.
+1. **No full-KB fallback (author's decision).** Clearly off-topic questions (no overlap with
+   KB vocabulary) get a fixed polite reply with zero tokens. On-topic questions with weak
+   scores still get only the top 3 entries; the prompt makes the model say "not sure, I'll
+   connect you to support" if the answer isn't there. A low score alone is NOT treated as
+   off-topic, because Hinglish/paraphrased questions also score low (see `docs/bm25_report_raw.md`).
 2. **Safety entry pinned:** any health-related question always gets kb-003 in context.
 3. **Hinglish bridging:** synonym map so `kitne din chalega` reaches the storage entry;
    Hinglish questions route to the big model.
@@ -53,11 +56,20 @@ Source of truth: `Tech_Intern_Take-home_Assignment.pdf`. Chosen scope: **Part B 
 8. **Acceptance gate:** good answers (ours) ≥ good answers (baseline), checked per question.
    Any regression is fixed (routing/retrieval) or reported honestly in the README.
 
+9. **Dev/test separation.** Synonym map, stopwords and thresholds are tuned only on
+   `eval/dev_set.csv` (separate Hinglish, off-topic and unanswerable questions). The 15 test
+   questions are used for the final measurement, so the map is not fitted to the test set.
+10. **Thresholds from data.** No threshold is chosen before looking at real BM25 scores
+    on the real KB (`scripts/bm25_report.py`).
+11. **temperature=0 for every call** (baseline and ours) for consistent, comparable answers.
+
 ### Measurement
 
 - Same 15 questions, same provider, real token usage from API responses.
-- Cost per 1,000 questions (₹) = `1000 × (avg_in × price_in + avg_out × price_out) / 1e6 × USD_INR`,
-  with prices per model and route (zero for skipped/cached answers). Prices and FX rate
+- Cost is computed **per question first, then averaged**, because routes mix models and
+  zero-cost replies:
+  `cost_q (₹) = (in_q × price_in[model_q] + out_q × price_out[model_q]) / 1e6 × USD_INR` (0 for rule/cache),
+  `cost per 1,000 (₹) = 1000 × mean(cost_q)`. Prices and FX rate
   recorded with the date they were checked.
 - Latency = wall-clock per question, averaged.
 - Good answers: hand-scored against `eval/expected.md`; LLM-judge as bonus.

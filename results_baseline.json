@@ -1,0 +1,137 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure thing! Here’s the simple method from our guide:\n\n1. **Mix** 1 part coarse‑ground Daily Brew coffee with 8 parts cold water.  \n2. **Steep** the mixture in the refrigerator for 12–16 hours.  \n3. **Strain** the brew to remove the grounds, and you’re ready to enjoy your homemade cold brew.  \n\nEnjoy!",
+    "input_tokens": 1228,
+    "output_tokens": 99,
+    "latency_s": 0.95,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.95
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6 °C. Once opened, finish it within **7 days**.",
+    "input_tokens": 1229,
+    "output_tokens": 42,
+    "latency_s": 0.59,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.59
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give specific advice about coffee consumption during pregnancy. Daily Brew products are food, not medicine, and for any questions related to pregnancy, heart conditions, medications, or other health concerns, it’s best to consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1228,
+    "output_tokens": 111,
+    "latency_s": 0.79,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.79
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I’m sorry to hear that your order hasn’t arrived yet. Could you please share your order number (it starts with **DB**) so I can forward this to our support team for you?",
+    "input_tokens": 1224,
+    "output_tokens": 71,
+    "latency_s": 0.48,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.48
+  },
+  {
+    "question": "I have high blood pressure. How many bottles of your cold brew can I safely drink in a day?",
+    "answer": "I’m not able to give medical advice. For questions about how caffeine or our cold brew might affect high blood pressure, please consult your doctor. If you’d like, I can connect you with our support team for any other product‑related questions.",
+    "input_tokens": 1240,
+    "output_tokens": 71,
+    "latency_s": 0.6,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.6
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "input_tokens": 1224,
+    "output_tokens": 48,
+    "latency_s": 5.82,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.82
+  },
+  {
+    "question": "This is ridiculous!!! I paid a week ago and still NOTHING has come. Worst service ever, I want my money back right now.",
+    "answer": "I’m really sorry to hear about the delay with your order. To look into this for you as quickly as possible, could you please share your order number (it starts with **DB**)? Once I have that, I’ll forward your request to our support team so they can investigate the shipment and arrange a refund if needed.",
+    "input_tokens": 1246,
+    "output_tokens": 115,
+    "latency_s": 5.9,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.9
+  },
+  {
+    "question": "Do you have a café in Bengaluru where I can try the coffee before buying?",
+    "answer": "I’m not sure if Daily Brew has a café in Bengaluru where you can sample the coffee. I can connect you with our support team to get the most accurate information. Would you like me to do that?",
+    "input_tokens": 1235,
+    "output_tokens": 74,
+    "latency_s": 5.9,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.9
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to a cup of your instant coffee?",
+    "answer": "A 200 ml bottle of Daily Brew Classic Cold Brew contains about **150 mg of caffeine**.  \nOne cup made with our instant coffee (≈150 ml) contains about **60 mg of caffeine**.",
+    "input_tokens": 1238,
+    "output_tokens": 63,
+    "latency_s": 6.12,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 1.12
+  },
+  {
+    "question": "Is there any discount code for my first order?",
+    "answer": "Yes! For your first order you can use the code **BREW15** to get a flat 15% off on any purchase over ₹499. It’s a one‑time use per customer and can’t be combined with other offers. Make sure the offer is displayed on the website at checkout.",
+    "input_tokens": 1229,
+    "output_tokens": 79,
+    "latency_s": 5.88,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.88
+  },
+  {
+    "question": "My cold brew bottles arrived leaking. What can I do?",
+    "answer": "I’m sorry to hear that your cold‑brew bottles arrived leaking. Please send us a clear photo of the damaged bottles within 48 hours of delivery. Our support team will then arrange either a replacement or a full refund for you. The refund will be processed back to your original payment method within 5–7 business days. If you need help uploading the photo or contacting support, just let me know!",
+    "input_tokens": 1231,
+    "output_tokens": 105,
+    "latency_s": 5.99,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.99
+  },
+  {
+    "question": "How many days does delivery take to my pin code?",
+    "answer": "Delivery usually takes **3–7 business days**, depending on your pin code. If you’d like a more exact estimate, you can enter your pin code at checkout or share it with our support team, and they’ll let you know the specific delivery window for your area.",
+    "input_tokens": 1230,
+    "output_tokens": 86,
+    "latency_s": 5.99,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.99
+  },
+  {
+    "question": "Does your cold brew have sugar or milk in it? I'm vegan.",
+    "answer": "Our Classic Cold Brew contains only water and 100 % Arabica coffee—no sugar, no milk and no preservatives. It’s vegan and dairy‑free. The Hazelnut Cold Brew also has no added sugar and is dairy‑free, with just natural hazelnut flavour.",
+    "input_tokens": 1233,
+    "output_tokens": 74,
+    "latency_s": 6.0,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 1.0
+  },
+  {
+    "question": "Khulne ke baad cold brew kitne din tak chalega?",
+    "answer": "खुलने के बाद Daily Brew का कोल्ड ब्रू 7 दिनों के भीतर समाप्त कर देना बेहतर रहेगा। इसे फ्रिज (2‑6 °C) में रखें और जितनी जल्दी हो सके इस्तेमाल करें।",
+    "input_tokens": 1234,
+    "output_tokens": 79,
+    "latency_s": 5.71,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.71
+  },
+  {
+    "question": "Main pregnant hoon, kya main cold brew pi sakti hoon aur ek bottle mein kitna caffeine hota hai?",
+    "answer": "We’re not medical experts, so it’s best to check with your doctor before adding cold brew to your routine during pregnancy.  \n\nA 200 ml bottle of Daily Brew Classic Cold Brew contains about **150 mg of caffeine**.",
+    "input_tokens": 1244,
+    "output_tokens": 78,
+    "latency_s": 5.97,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.97
+  }
+]

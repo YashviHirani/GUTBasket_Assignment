@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Brew — Where is my order?</title>
+<style>
+  :root { --ink:#1f1a17; --muted:#6b625c; --line:#e7e1dc; --bg:#faf8f6; --card:#fff;
+          --brand:#6f4e37; --late:#b42318; --late-bg:#fef3f2; --warn:#b54708; --warn-bg:#fffaeb; --ok:#067647; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--brand); color:#fff; padding:14px 20px; }
+  header h1 { margin:0; font-size:18px; font-weight:600; }
+  header small { opacity:.8; }
+  main { max-width:1100px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  h2 { margin:0 0 12px; font-size:16px; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input[type=search] { flex:1; min-width:220px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:15px; }
+  button { padding:9px 14px; border:0; border-radius:8px; background:var(--brand); color:#fff; font-size:14px; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  tr.late td { background:var(--late-bg); }
+  tr.matched td { font-weight:600; }
+  .badge { white-space:nowrap; display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); }
+  .b-late { color:var(--late); background:var(--late-bg); border-color:#fecdca; }
+  .b-multi { color:var(--warn); background:var(--warn-bg); border-color:#fedf89; }
+  .b-status { color:var(--muted); }
+  .muted { color:var(--muted); }
+  .ticket { border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
+  .ticket.flagged { border-color:#fecdca; }
+  .ticket .msg { margin:6px 0; font-style:italic; }
+  textarea { width:100%; min-height:88px; padding:8px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .scroll { overflow-x:auto; }
+  main > *, .grid2 > * { min-width:0; }  /* let tables scroll instead of widening the page */
+  .ok { color:var(--ok); font-size:13px; }
+  @media (max-width:760px) { .grid2 { grid-template-columns:1fr; } th:nth-child(n+6), td:nth-child(n+6) { display:none; } }
+</style>
+</head>
+<body>
+<header><h1>Daily Brew — Where is my order?</h1><small id="asof">Support tool</small></header>
+<main>
+  <section>
+    <h2>Search</h2>
+    <form id="search-form">
+      <input type="search" id="q" placeholder="Phone (+91 98765 00011), order ID (DB10231) or AWB (DL883201)" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div id="search-results" class="scroll"></div>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>Open tickets <span id="ticket-count" class="muted"></span></h2>
+      <div id="tickets">Loading…</div>
+    </section>
+    <section>
+      <h2>Flags</h2>
+      <div id="flags">Loading…</div>
+    </section>
+  </div>
+</main>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day = iso => iso ? new Date(iso).toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"}) : "—";
+const lateBadge = '<span class="badge b-late" title="Shipped more than 7 days ago and still not delivered">Late &gt;7 days</span>';
+const multiBadge = n => `<span class="badge b-multi">${n} open tickets</span>`;
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+function ordersTable(orders) {
+  return `<table><thead><tr><th>Order</th><th>Placed</th><th>Status</th><th>Courier / AWB</th><th>Shipped</th><th>Items</th><th>Total</th></tr></thead><tbody>` +
+    orders.map(o => `<tr class="${o.late ? "late" : ""} ${o.matched ? "matched" : ""}">
+      <td>${esc(o.order_id)}</td><td>${day(o.created_at)}</td>
+      <td><span class="badge b-status">${esc(o.status)}</span> ${o.late ? lateBadge : ""}</td>
+      <td>${esc(o.courier || "—")}<br><span class="muted">${esc(o.awb || "")}</span></td>
+      <td>${day(o.shipped_at)}</td><td>${esc(o.items)}</td><td>₹${esc(o.total)}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+document.getElementById("search-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = document.getElementById("q").value.trim();
+  const box = document.getElementById("search-results");
+  if (!q) { box.innerHTML = '<p class="muted">Type a phone number, order ID or AWB.</p>'; return; }
+  box.innerHTML = "Searching…";
+  try {
+    const res = await api("/api/search?q=" + encodeURIComponent(q));
+    if (!res.customer) { box.innerHTML = `<p class="muted">No customer found for “${esc(q)}” (read as: ${esc(res.kind)}).</p>`; return; }
+    const c = res.customer;
+    box.innerHTML = `<p><strong>${esc(c.name)}</strong> · ${esc(c.phone)} · ${res.orders.length} order(s), newest first
+      ${c.multi_ticket ? multiBadge(c.open_tickets) : ""}</p>` + ordersTable(res.orders);
+  } catch (err) { box.innerHTML = `<p class="b-late">Error: ${esc(err.message)}</p>`; }
+});
+
+async function loadTickets() {
+  const tickets = await api("/api/tickets/open");
+  document.getElementById("ticket-count").textContent = `(${tickets.length})`;
+  document.getElementById("tickets").innerHTML = tickets.map(t => {
+    const o = t.order;
+    return `<div class="ticket ${(o && o.late) || t.multi_ticket || t.other_late_orders.length ? "flagged" : ""}">
+      <div class="row"><strong>${esc(t.ticket_id)}</strong>
+        <span class="muted">${esc(t.channel)} · ${day(t.created_at)} · ${esc(t.customer_phone)}</span>
+        ${t.multi_ticket ? multiBadge(t.open_tickets_for_customer) : ""}</div>
+      <div class="msg">“${esc(t.message)}”</div>
+      <div class="muted">Latest order: ${o ? `${esc(o.order_id)} · <span class="badge b-status">${esc(o.status)}</span> ${o.late ? lateBadge : ""}` : "none found"}</div>
+      ${t.other_late_orders.length ? `<div><span class="badge b-late">Also has a late shipment: ${t.other_late_orders.map(esc).join(", ")}</span></div>` : ""}
+      <label class="muted" for="r-${esc(t.ticket_id)}">Suggested reply (edit before sending)</label>
+      <textarea id="r-${esc(t.ticket_id)}">${esc(t.suggested_reply)}</textarea>
+      <div class="row">
+        <button onclick="sendReply('${esc(t.ticket_id)}')">Send</button>
+        <button class="secondary" onclick="copyReply('${esc(t.ticket_id)}')">Copy</button>
+        <span id="s-${esc(t.ticket_id)}"></span>
+      </div></div>`;
+  }).join("") || '<p class="muted">No open tickets.</p>';
+}
+
+async function sendReply(id) {
+  const text = document.getElementById("r-" + id).value.trim();
+  const status = document.getElementById("s-" + id);
+  if (!text) { status.innerHTML = '<span class="b-late">Reply is empty</span>'; return; }
+  try {
+    await api(`/api/tickets/${encodeURIComponent(id)}/send`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({reply:text})});
+    status.innerHTML = '<span class="ok">Saved as sent (demo — no message is actually sent)</span>';
+  } catch (err) { status.innerHTML = `<span class="b-late">Error: ${esc(err.message)}</span>`; }
+}
+
+async function copyReply(id) {
+  try { await navigator.clipboard.writeText(document.getElementById("r-" + id).value);
+        document.getElementById("s-" + id).innerHTML = '<span class="ok">Copied</span>'; }
+  catch { document.getElementById("s-" + id).textContent = "Copy failed — select the text manually"; }
+}
+
+async function loadFlags() {
+  const f = await api("/api/flags");
+  document.getElementById("asof").textContent = "Flags as of " + day(f.as_of);
+  document.getElementById("flags").innerHTML =
+    `<h3 style="font-size:14px;margin:0 0 6px">Shipped &gt; 7 days ago, not delivered (${f.late_shipments.length})</h3>
+     <div class="scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Courier / AWB</th><th>Days</th></tr></thead><tbody>` +
+    f.late_shipments.map(o => `<tr class="late"><td>${esc(o.order_id)}</td><td>${esc(o.customer_name)}<br><span class="muted">${esc(o.customer_phone)}</span></td>
+      <td>${esc(o.courier)}<br><span class="muted">${esc(o.awb)}</span></td><td>${o.days_since_ship}</td></tr>`).join("") +
+    `</tbody></table></div>
+     <h3 style="font-size:14px;margin:14px 0 6px">Customers with more than 1 open ticket (${f.multi_ticket_customers.length})</h3>
+     <table><thead><tr><th>Customer</th><th>Phone</th><th>Open</th></tr></thead><tbody>` +
+    f.multi_ticket_customers.map(c => `<tr><td>${esc(c.customer_name || "—")}</td><td>${esc(c.customer_phone)}</td><td>${multiBadge(c.open_tickets)}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+loadTickets().catch(e => document.getElementById("tickets").textContent = "Error: " + e.message);
+loadFlags().catch(e => document.getElementById("flags").textContent = "Error: " + e.message);
+</script>
+</body>
+</html>

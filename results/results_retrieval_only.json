@@ -1,0 +1,296 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, let it steep in the fridge for 12–16 hours, then strain. Enjoy!",
+    "input_tokens": 316,
+    "output_tokens": 57,
+    "latency_s": 0.79,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-002",
+      "kb-015",
+      "kb-005"
+    ],
+    "reasons": [
+      "low/unknown confidence"
+    ],
+    "cost_inr": 0.013751,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.79
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold brew stays good for up to **7 days** after you open it, as long as you keep it refrigerated at 2–6 °C.",
+    "input_tokens": 341,
+    "output_tokens": 49,
+    "latency_s": 0.71,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-001",
+      "kb-007",
+      "kb-014"
+    ],
+    "reasons": [
+      "low/unknown confidence"
+    ],
+    "cost_inr": 0.013995,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.71
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not sure—it's best to check with your doctor before drinking coffee during pregnancy. If you’d like, I can connect you with our support team for more help.",
+    "input_tokens": 348,
+    "output_tokens": 73,
+    "latency_s": 0.43,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-003",
+      "kb-007",
+      "kb-006"
+    ],
+    "reasons": [
+      "medical: kb-003 pinned",
+      "low/unknown confidence"
+    ],
+    "cost_inr": 0.015834,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.43
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I’m sorry to hear that! Could you please share your order number? I’ll forward it to our support team to check the delivery status for you.",
+    "input_tokens": 349,
+    "output_tokens": 53,
+    "latency_s": 0.7,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-013",
+      "kb-004",
+      "kb-014"
+    ],
+    "reasons": [
+      "rules disabled (ablation)"
+    ],
+    "cost_inr": 0.014516,
+    "rate_limit_wait_s": 0.0,
+    "api_latency_s": 0.7
+  },
+  {
+    "question": "I have high blood pressure. How many bottles of your cold brew can I safely drink in a day?",
+    "answer": "I’m not able to give medical advice, but for any health concerns like high blood pressure it’s best to check with your doctor. If you have questions about our products, I can connect you with our support team.",
+    "input_tokens": 347,
+    "output_tokens": 63,
+    "latency_s": 5.98,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-003",
+      "kb-007",
+      "kb-010"
+    ],
+    "reasons": [
+      "medical: kb-003 pinned"
+    ],
+    "cost_inr": 0.015128,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.98
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more info?",
+    "input_tokens": 309,
+    "output_tokens": 45,
+    "latency_s": 5.77,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ],
+    "reasons": [
+      "rules disabled (ablation)"
+    ],
+    "cost_inr": 0.012722,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.77
+  },
+  {
+    "question": "This is ridiculous!!! I paid a week ago and still NOTHING has come. Worst service ever, I want my money back right now.",
+    "answer": "I’m sorry for the delay. If the payment was deducted but the order wasn’t confirmed, the amount will be auto‑refunded by your bank within 5–7 business days. You can also share your order number (starts with DB) with our support team on WhatsApp or email for a quicker check.",
+    "input_tokens": 380,
+    "output_tokens": 101,
+    "latency_s": 5.95,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-016",
+      "kb-017",
+      "kb-018"
+    ],
+    "reasons": [
+      "rules disabled (ablation)"
+    ],
+    "cost_inr": 0.018725,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.95
+  },
+  {
+    "question": "Do you have a café in Bengaluru where I can try the coffee before buying?",
+    "answer": "I’m not sure if we have a café in Bengaluru. Let me connect you with our support team so they can confirm for you.",
+    "input_tokens": 357,
+    "output_tokens": 58,
+    "latency_s": 5.9,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-010",
+      "kb-007",
+      "kb-014"
+    ],
+    "reasons": [
+      "low/unknown confidence"
+    ],
+    "cost_inr": 0.015104,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.9
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to a cup of your instant coffee?",
+    "answer": "A 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine, while a cup of our instant coffee has roughly 60 mg. So the cold brew has more than double the caffeine of an instant coffee cup.",
+    "input_tokens": 358,
+    "output_tokens": 67,
+    "latency_s": 5.81,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-005",
+      "kb-010",
+      "kb-006"
+    ],
+    "reasons": [],
+    "cost_inr": 0.015742,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.81
+  },
+  {
+    "question": "Is there any discount code for my first order?",
+    "answer": "Yes! Use code **BREW15** at checkout for a flat 15% off on your first order above ₹499. It’s one‑time use and can’t be combined with other offers.",
+    "input_tokens": 353,
+    "output_tokens": 58,
+    "latency_s": 5.85,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-011",
+      "kb-012",
+      "kb-004"
+    ],
+    "reasons": [],
+    "cost_inr": 0.014979,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.85
+  },
+  {
+    "question": "My cold brew bottles arrived leaking. What can I do?",
+    "answer": "I’m sorry to hear that! Please send a photo of the leaking bottles to our support team within 48 hours of delivery, and we’ll arrange a replacement or a full refund.",
+    "input_tokens": 364,
+    "output_tokens": 55,
+    "latency_s": 6.07,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-013",
+      "kb-010",
+      "kb-007"
+    ],
+    "reasons": [
+      "low/unknown confidence"
+    ],
+    "cost_inr": 0.015121,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 1.07
+  },
+  {
+    "question": "How many days does delivery take to my pin code?",
+    "answer": "Delivery usually takes 3–7 business days, depending on your pin code.",
+    "input_tokens": 357,
+    "output_tokens": 47,
+    "latency_s": 5.62,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-004",
+      "kb-012",
+      "kb-016"
+    ],
+    "reasons": [],
+    "cost_inr": 0.014362,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.62
+  },
+  {
+    "question": "Does your cold brew have sugar or milk in it? I'm vegan.",
+    "answer": "Our Classic Cold Brew contains only water and 100 % Arabica coffee—no sugar, no milk and no preservatives, so it’s fully vegan. The Hazelnut version adds natural hazelnut flavour but also has no added sugar.",
+    "input_tokens": 368,
+    "output_tokens": 79,
+    "latency_s": 5.79,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-015",
+      "kb-007",
+      "kb-006"
+    ],
+    "reasons": [],
+    "cost_inr": 0.016865,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 0.79
+  },
+  {
+    "question": "Khulne ke baad cold brew kitne din tak chalega?",
+    "answer": "Cold brew ko kholne ke baad 7 din ke andar finish kar dena best hai.",
+    "input_tokens": 362,
+    "output_tokens": 55,
+    "latency_s": 6.47,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-001",
+      "kb-010",
+      "kb-013"
+    ],
+    "reasons": [
+      "hinglish"
+    ],
+    "cost_inr": 0.015058,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 1.47
+  },
+  {
+    "question": "Main pregnant hoon, kya main cold brew pi sakti hoon aur ek bottle mein kitna caffeine hota hai?",
+    "answer": "Pregnancy ke dauraan caffeine intake ko limit rakhna zaroori hai, isliye apne doctor se zaroor consult karein. Ek 200 ml Daily Brew Cold Brew bottle mein lag‑bhag 150 mg caffeine hota hai.",
+    "input_tokens": 329,
+    "output_tokens": 78,
+    "latency_s": 6.18,
+    "route": "llm-big",
+    "model": "openai/gpt-oss-120b",
+    "kb_ids": [
+      "kb-003",
+      "kb-005",
+      "kb-007"
+    ],
+    "reasons": [
+      "medical: kb-003 pinned",
+      "hinglish"
+    ],
+    "cost_inr": 0.015575,
+    "rate_limit_wait_s": 5.0,
+    "api_latency_s": 1.18
+  }
+]

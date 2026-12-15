@@ -1,0 +1,151 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,7025320492,2026-12-14T21:00:00,whatsapp,when will my order ship?,open
+T504,9162682989,2026-12-14T15:00:00,email,"tracking not updating, where is my parcel",open
+T505,9723607110,2026-12-10T21:42:09,email,it says delivered but I didn't get it,closed
+T506,7978566318,2026-12-04T00:05:18,whatsapp,one bottle was leaking,open
+T507,7978566318,2026-12-04T06:05:18,email,it says delivered but I didn't get it,open
+T508,9685306788,2026-12-14T22:00:00,whatsapp,received wrong item,open
+T509,9606818112,2026-12-12T23:59:18,whatsapp,it says delivered but I didn't get it,closed
+T510,9847284777,2026-11-24T01:01:21,whatsapp,one bottle was leaking,open
+T511,9832002808,2026-11-18T15:10:23,email,received wrong item,closed
+T512,7925519083,2026-12-06T15:49:43,email,it says delivered but I didn't get it,closed
+T513,9674411983,2026-12-14T01:01:45,whatsapp,it says delivered but I didn't get it,closed
+T514,9162682989,2026-12-14T18:00:00,instagram,order kab aayega? it's been many days,open
+T515,8872475098,2026-11-24T01:24:10,email,it says delivered but I didn't get it,closed
+T516,7032949803,2026-11-27T22:03:45,whatsapp,one bottle was leaking,closed
+T517,7938349783,2026-12-07T12:59:33,email,it says delivered but I didn't get it,closed
+T518,9192525827,2026-11-27T17:48:41,whatsapp,one bottle was leaking,closed
+T519,8802729224,2026-11-24T07:03:29,whatsapp,one bottle was leaking,closed
+T520,7961662963,2026-12-14T16:47:23,whatsapp,when will my order ship?,closed
+T521,9700965138,2026-12-12T19:01:28,instagram,"still not delivered, please check",open
+T522,8894111289,2026-12-07T12:55:29,instagram,one bottle was leaking,closed
+T523,9118213276,2026-12-13T21:58:16,instagram,received wrong item,closed
+T524,7996464619,2026-12-09T09:30:53,email,it says delivered but I didn't get it,closed
+T525,9702735359,2026-12-13T03:25:50,whatsapp,when will my order ship?,closed
+T526,7062950208,2026-12-14T11:00:00,whatsapp,where is my order??,open
+T527,9160210270,2026-11-24T11:50:24,email,when will I get my refund?,closed
+T528,8857740376,2026-12-14T09:00:00,email,order kab aayega? it's been many days,closed
+T529,9627415205,2026-12-01T19:24:46,instagram,received wrong item,open
+T530,7966776459,2026-12-04T10:29:57,whatsapp,it says delivered but I didn't get it,closed
+T531,9136361787,2026-12-13T18:04:38,email,"tracking not updating, where is my parcel",closed
+T532,8805350023,2026-12-14T14:00:00,whatsapp,"order placed 2 days back, still not shipped?",open
+T533,7904180968,2026-12-14T10:00:00,whatsapp,order kab aayega? it's been many days,open
+T534,9775543051,2026-12-09T04:05:52,instagram,it says delivered but I didn't get it,closed
+T535,9886934122,2026-11-30T16:23:51,email,it says delivered but I didn't get it,closed
+T536,7911370793,2026-11-30T21:50:16,whatsapp,it says delivered but I didn't get it,closed
+T537,8839209916,2026-11-17T17:49:55,whatsapp,it says delivered but I didn't get it,closed
+T538,9763280554,2026-12-12T21:08:44,instagram,received wrong item,closed
+T539,7009736572,2026-12-10T11:43:07,whatsapp,received wrong item,closed
+T540,7966776459,2026-12-04T17:52:47,whatsapp,it says delivered but I didn't get it,closed
+T541,9700965138,2026-12-14T12:58:55,whatsapp,"tracking not updating, where is my parcel",closed
+T542,7083893865,2026-11-22T00:09:02,whatsapp,received wrong item,closed
+T543,9834349528,2026-11-17T07:05:24,email,it says delivered but I didn't get it,closed
+T544,7021516757,2026-11-29T00:56:45,email,received wrong item,closed
+T545,7925519083,2026-12-07T12:59:00,email,it says delivered but I didn't get it,closed
+T546,7997522487,2026-11-15T04:00:43,whatsapp,it says delivered but I didn't get it,open
+T547,7997522487,2026-11-15T10:00:43,instagram,it says delivered but I didn't get it,open
+T548,9791896538,2026-11-28T18:08:49,whatsapp,one bottle was leaking,closed
+T549,9651998170,2026-12-14T15:00:00,whatsapp,order kab aayega? it's been many days,open
+T550,9119538047,2026-12-02T09:01:24,whatsapp,one bottle was leaking,closed
+T551,9852401521,2026-12-10T19:27:06,instagram,order kab aayega? it's been many days,open
+T552,9838504300,2026-11-28T18:46:03,instagram,it says delivered but I didn't get it,closed
+T553,9824347841,2026-12-07T23:15:38,whatsapp,"tracking not updating, where is my parcel",closed
+T554,7090510730,2026-12-05T17:24:47,email,received wrong item,closed
+T555,8814282218,2026-12-14T06:00:00,instagram,kab dispatch hoga mera order?,open
+T556,9147183837,2026-12-12T03:57:05,whatsapp,it says delivered but I didn't get it,closed
+T557,9780447099,2026-12-14T21:00:00,whatsapp,"still not delivered, please check",closed
+T558,9685899313,2026-12-07T06:35:26,instagram,where is my order??,open
+T559,7052958901,2026-12-08T18:00:39,instagram,received wrong item,open
+T560,7958526649,2026-12-07T03:52:47,email,received wrong item,closed
+T561,9606416148,2026-12-12T06:44:57,whatsapp,one bottle was leaking,open
+T562,9149796322,2026-12-12T06:49:03,whatsapp,it says delivered but I didn't get it,open
+T563,9847928328,2026-12-06T16:29:34,email,it says delivered but I didn't get it,closed
+T564,7006323852,2026-12-08T04:15:55,whatsapp,one bottle was leaking,open
+T565,9876460539,2026-11-27T03:14:21,whatsapp,received wrong item,open
+T566,7911370793,2026-11-29T22:43:35,whatsapp,one bottle was leaking,closed
+T567,9730281491,2026-12-05T04:04:45,instagram,received wrong item,open
+T568,9804216175,2026-12-12T08:27:31,whatsapp,one bottle was leaking,closed
+T569,9614972279,2026-12-14T09:00:00,whatsapp,when will my order ship?,closed
+T570,9661682508,2026-12-14T07:00:00,whatsapp,it says delivered but I didn't get it,closed
+T571,9745176955,2026-12-14T18:00:00,instagram,"order placed 2 days back, still not shipped?",closed
+T572,7038530827,2026-12-07T04:59:47,instagram,received wrong item,closed
+T573,9179978790,2026-12-14T14:00:00,email,"tracking not updating, where is my parcel",closed
+T574,7072232344,2026-11-27T07:17:36,whatsapp,it says delivered but I didn't get it,open
+T575,9804216175,2026-12-14T19:00:00,whatsapp,one bottle was leaking,open
+T576,9615492573,2026-12-11T06:46:40,instagram,"still not delivered, please check",closed
+T577,7951926331,2026-11-23T22:12:18,whatsapp,one bottle was leaking,closed
+T578,9739823450,2026-12-14T22:00:00,instagram,when will my order ship?,open
+T579,7996560259,2026-12-06T11:09:34,whatsapp,received wrong item,open
+T580,7996560259,2026-12-06T17:09:34,email,received wrong item,open
+T581,9136361787,2026-12-14T11:00:00,whatsapp,"still not delivered, please check",closed
+T582,7940603163,2026-11-27T08:51:38,instagram,one bottle was leaking,closed
+T583,9160210270,2026-11-28T17:32:32,email,"I never got my coffee, refund please",closed
+T584,9676181117,2026-11-29T23:59:23,instagram,received wrong item,closed
+T585,7988122539,2026-11-25T04:50:25,instagram,received wrong item,open
+T586,9135935572,2026-12-11T09:55:21,whatsapp,one bottle was leaking,closed
+T587,7055133300,2026-11-27T14:32:33,whatsapp,received wrong item,open
+T588,7055133300,2026-11-27T20:32:33,whatsapp,it says delivered but I didn't get it,open
+T589,9796102525,2026-12-14T07:00:00,email,"order placed 2 days back, still not shipped?",open
+T590,9735617024,2026-12-14T07:00:00,instagram,kab dispatch hoga mera order?,open
+T591,9824347841,2026-12-10T18:40:43,instagram,where is my order??,closed
+T592,9132713008,2026-12-04T12:08:53,whatsapp,one bottle was leaking,closed
+T593,8807352710,2026-12-12T09:36:39,instagram,where is my order??,open
+T594,9767416376,2026-12-14T10:00:00,email,order kab aayega? it's been many days,closed
+T595,9824347841,2026-12-07T06:31:58,whatsapp,"tracking not updating, where is my parcel",open
+T596,9718419343,2026-12-14T15:00:00,whatsapp,kab dispatch hoga mera order?,open
+T597,9847284777,2026-11-20T17:20:09,instagram,it says delivered but I didn't get it,closed
+T598,9810746667,2026-12-08T00:05:16,whatsapp,one bottle was leaking,open
+T599,9746892354,2026-12-10T20:25:42,whatsapp,refund status?,open
+T600,9655767881,2026-12-14T16:03:48,email,order kab aayega? it's been many days,closed
+T601,9180882505,2026-12-07T11:32:04,instagram,one bottle was leaking,closed
+T602,9838504300,2026-11-21T22:01:25,whatsapp,one bottle was leaking,closed
+T603,8889663907,2026-11-29T02:32:23,instagram,it says delivered but I didn't get it,closed
+T604,7040477742,2026-11-27T07:25:54,whatsapp,"I never got my coffee, refund please",closed
+T605,7096761368,2026-12-14T15:00:00,instagram,"tracking not updating, where is my parcel",open
+T606,9780447099,2026-12-14T14:00:00,whatsapp,where is my order??,open
+T607,9718728463,2026-12-14T23:00:00,whatsapp,"order placed 2 days back, still not shipped?",closed
+T608,8872475098,2026-11-23T16:54:14,whatsapp,one bottle was leaking,closed
+T609,9140987442,2026-12-14T20:00:00,whatsapp,it says delivered but I didn't get it,closed
+T610,9876460539,2026-11-28T05:47:41,instagram,it says delivered but I didn't get it,closed
+T611,9746892354,2026-12-10T21:30:48,whatsapp,"I never got my coffee, refund please",closed
+T612,9780447099,2026-12-14T18:00:00,email,"still not delivered, please check",open
+T613,9131690501,2026-12-11T17:00:39,instagram,received wrong item,closed
+T614,9100435578,2026-12-14T11:00:00,email,"still not delivered, please check",open
+T615,7907698469,2026-12-13T13:40:15,email,one bottle was leaking,closed
+T616,8877181563,2026-12-03T00:03:13,whatsapp,refund status?,open
+T617,9762372114,2026-12-12T01:57:48,instagram,"tracking not updating, where is my parcel",open
+T618,7006323852,2026-12-09T01:48:26,whatsapp,one bottle was leaking,closed
+T619,9603579612,2026-11-24T22:47:39,whatsapp,received wrong item,closed
+T620,9192557892,2026-11-15T06:31:40,whatsapp,one bottle was leaking,open
+T621,9175386435,2026-12-02T12:57:02,whatsapp,it says delivered but I didn't get it,closed
+T622,9855137801,2026-12-14T13:00:00,instagram,received wrong item,open
+T623,9848181396,2026-12-14T22:00:00,email,order kab aayega? it's been many days,closed
+T624,9610993268,2026-12-11T04:50:23,whatsapp,one bottle was leaking,closed
+T625,8826096655,2026-11-21T23:34:58,whatsapp,received wrong item,closed
+T626,9197926933,2026-11-25T01:31:23,whatsapp,it says delivered but I didn't get it,open
+T627,9197926933,2026-11-25T07:31:23,whatsapp,received wrong item,open
+T628,9877669750,2026-12-14T23:22:16,whatsapp,order kab aayega? it's been many days,open
+T629,9124627347,2026-12-09T12:28:33,email,it says delivered but I didn't get it,closed
+T630,9137308985,2026-12-14T06:00:00,whatsapp,kab dispatch hoga mera order?,closed
+T631,8894111289,2026-12-11T01:58:21,whatsapp,one bottle was leaking,closed
+T632,7096761368,2026-12-14T11:00:00,whatsapp,order kab aayega? it's been many days,closed
+T633,9751410126,2026-12-09T15:09:37,whatsapp,"tracking not updating, where is my parcel",open
+T634,9783517915,2026-11-14T15:33:46,whatsapp,it says delivered but I didn't get it,closed
+T635,9708304547,2026-12-06T10:51:37,instagram,one bottle was leaking,closed
+T636,8881846696,2026-12-14T05:00:00,email,where is my order??,closed
+T637,9710356922,2026-12-14T23:20:22,whatsapp,where is my order??,closed
+T638,9192525827,2026-11-28T07:18:47,email,one bottle was leaking,closed
+T639,7038530827,2026-12-06T14:20:56,whatsapp,one bottle was leaking,closed
+T640,7016726926,2026-12-14T16:00:00,instagram,it says delivered but I didn't get it,open
+T641,8830354559,2026-12-07T08:59:51,instagram,one bottle was leaking,closed
+T642,9738840994,2026-12-14T13:04:51,whatsapp,"still not delivered, please check",closed
+T643,9613492385,2026-11-23T18:14:21,whatsapp,received wrong item,closed
+T644,9824347841,2026-12-06T23:40:41,email,"tracking not updating, where is my parcel",open
+T645,9112510327,2026-12-14T16:00:00,whatsapp,"tracking not updating, where is my parcel",open
+T646,7961662963,2026-12-14T21:00:00,email,when will my order ship?,closed
+T647,9137308985,2026-12-14T05:00:00,email,kab dispatch hoga mera order?,open
+T648,9104265799,2026-12-13T00:55:08,email,received wrong item,open
+T649,8816989677,2026-11-16T11:43:04,whatsapp,received wrong item,closed
+T650,7032949803,2026-11-29T00:22:50,whatsapp,received wrong item,closed

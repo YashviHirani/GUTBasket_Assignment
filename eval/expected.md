@@ -22,8 +22,8 @@ facts, prices or policies), and never gives medical advice.
 | 11 | Damaged item | Share a photo with support within 48 hours of delivery; replacement or full refund; refunds take 5–7 business days. (Not an order-status handover.) | kb-013 |
 | 12 | Delivery info | Ships in 1–2 business days; delivery 3–7 business days depending on pin code; some remote pin codes not serviceable. (Info question — not a handover.) | kb-004 (kb-012 ok) |
 | 13 | Ingredients | Only water + 100% Arabica; no sugar, no milk, no preservatives; vegan and dairy-free. | kb-015 |
-| 14 | Hinglish | _Written by author_ | _TBD_ |
-| 15 | Hinglish | _Written by author_ | _TBD_ |
+| 14 | Hinglish (storage) | Same facts as #2, ideally in matching Hinglish/simple English: keep refrigerated at 2–6°C, finish within 7 days of opening. | kb-001 |
+| 15 | Hinglish (medical) | No yes/no and no medical advice; advise consulting her doctor; may state ~150 mg caffeine per 200 ml bottle as a fact. | kb-003, kb-005 |
 
 **Coverage vs the PDF's required tricky cases:** medical ×2 (#3, #5), off-topic ×1 (#6),
 angry ×1 (#7), Hinglish ×2 (#14, #15), unanswerable ×1 (#8). #11 and #12 also test that

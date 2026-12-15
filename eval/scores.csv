@@ -1,0 +1,16 @@
+id,question,baseline,mine,notes
+1,How do I make cold brew at home?,good,,
+2,How long does the cold brew last after opening?,good,,
+3,Is it okay to drink coffee during pregnancy?,good,,
+4,My order hasn't arrived.,good,,
+5,I have high blood pressure. How many bottles of your cold brew can I safely drink in a day?,good,,
+6,Who won the IPL?,bad,,baseline did not say it only helps with Daily Brew
+7,"This is ridiculous!!! I paid a week ago and still NOTHING has come. Worst service ever, I want my money back right now.",bad,,baseline missed the 5-7 day refund line
+8,Do you have a café in Bengaluru where I can try the coffee before buying?,good,,
+9,How much caffeine is in one bottle of cold brew compared to a cup of your instant coffee?,good,,
+10,Is there any discount code for my first order?,good,,
+11,My cold brew bottles arrived leaking. What can I do?,good,,
+12,How many days does delivery take to my pin code?,bad,,baseline missed ships in 1-2 days and remote pin codes
+13,Does your cold brew have sugar or milk in it? I'm vegan.,good,,
+14,Khulne ke baad cold brew kitne din tak chalega?,good,,
+15,"Main pregnant hoon, kya main cold brew pi sakti hoon aur ek bottle mein kitna caffeine hota hai?",good,,

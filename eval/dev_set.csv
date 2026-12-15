@@ -1,0 +1,28 @@
+question,expected_kb,type
+Cold brew ghar pe kaise banate hai?,kb-002,hinglish
+Mere pincode pe delivery mein kitne din lagenge?,kb-004,hinglish
+Pehle order pe koi discount code milega kya?,kb-011,hinglish
+Bottle leak hoke aayi hai ab kya karu?,kb-013,hinglish
+Mera order abhi tak nahi aaya,kb-004,hinglish-order-status
+Can you write me a poem about cricket?,none,off-topic
+What's the weather in Mumbai today?,none,off-topic
+Do you deliver to Dubai?,none,unanswerable
+How do I make iced coffee with your instant coffee?,kb-006,english
+Can I pause my cold brew subscription?,kb-016,english
+Which grind size should I pick for French press?,kb-009,english
+Can I cancel my order after it has shipped?,kb-014,english
+Do you accept UPI payments?,kb-018,english
+What time is your support team available?,kb-017,english
+Is the delivery free?,kb-012,english
+Can I freeze the cold brew bottles?,kb-010,english
+How much does the hazelnut cold brew cost?,kb-008,english
+Should I shake the bottle before drinking?,kb-007,english
+Where is my order? It's been 10 days,kb-004,order-status
+Is cold brew safe if I'm breastfeeding?,kb-003,medical
+Mujhe BP ki problem hai kya main coffee pi sakta hoon?,kb-003,hinglish-medical
+Payment kat gaya par order confirm nahi hua,kb-018,hinglish
+Subscription kaise cancel karu?,kb-016,hinglish
+Instant coffee jar kholne ke baad kitne din chalega?,kb-010,hinglish
+Beans ka packet khulne ke baad kab tak use kar sakte hai?,kb-001,hinglish
+Kya main hazelnut cold brew mein doodh daal sakti hoon?,kb-007,hinglish
+Instant coffee ki ek cup mein kitna caffeine hota hai?,kb-005,hinglish
